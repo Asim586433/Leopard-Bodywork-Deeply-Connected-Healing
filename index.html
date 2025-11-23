@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leopard Bodywork | Deeply Connected Healing</title>
+    <style>
+        :root {
+            --jungle-green: #1a3d2f;
+            --jungle-dark: #0f261c;
+            --jungle-light: #2d5c4a;
+            --accent-gold: #d4af37;
+            --accent-light: #e8d9a9;
+            --text-light: #f5f5f5;
+            --text-dark: #333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--jungle-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: var(--jungle-green);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent-gold);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(15, 38, 28, 0.8), rgba(15, 38, 28, 0.9)), url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 6rem 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-gold);
+            color: var(--jungle-dark);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--accent-light);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Sections */
+        section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--accent-gold);
+            font-size: 2.2rem;
+        }
+        
+        /* About Section */
+        .about {
+            background-color: var(--jungle-green);
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Services Section */
+        .services {
+            background-color: var(--jungle-dark);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background-color: var(--jungle-light);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+        
+        /* Booking Section */
+        .booking {
+            background-color: var(--jungle-green);
+        }
+        
+        .booking-container {
+            display: flex;
+            gap: 3rem;
+        }
+        
+        .calendar-container {
+            flex: 1;
+            background-color: var(--jungle-light);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+        
+        .booking-form {
+            flex: 1;
+            background-color: var(--jungle-light);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            background-color: #f9f9f9;
+            font-size: 1rem;
+        }
+        
+        /* Travel Section */
+        .travel {
+            background-color: var(--jungle-dark);
+        }
+        
+        .travel-schedule {
+            background-color: var(--jungle-light);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .travel-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .travel-item:last-child {
+            border-bottom: none;
+        }
+        
+        /* Gallery Section */
+        .gallery {
+            background-color: var(--jungle-green);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 200px;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Reviews Section */
+        .reviews {
+            background-color: var(--jungle-dark);
+        }
+        
+        .reviews-slider {
+            position: relative;
+            overflow: hidden;
+            padding: 2rem 0;
+        }
+        
+        .review-card {
+            background-color: var(--jungle-light);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 0 1rem;
+            text-align: center;
+        }
+        
+        .review-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        
+        .review-author {
+            font-weight: bold;
+            color: var(--accent-gold);
+        }
+        
+        /* Blog Section */
+        .blog {
+            background-color: var(--jungle-green);
+        }
+        
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .blog-card {
+            background-color: var(--jungle-light);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .blog-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .blog-card:hover .blog-image img {
+            transform: scale(1.1);
+        }
+        
+        .blog-content {
+            padding: 1.5rem;
+        }
+        
+        .blog-title {
+            margin-bottom: 0.5rem;
+            color: var(--accent-gold);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--jungle-dark);
+            padding: 3rem 0;
+            border-top: 1px solid var(--jungle-light);
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .footer-column h3 {
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--jungle-light);
+            border-radius: 50%;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent-gold);
+            color: var(--jungle-dark);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--jungle-light);
+            color: rgba(255,255,255,0.7);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: var(--jungle-green);
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .about-content,
+            .booking-container {
+                flex-direction: column;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+        
+        /* Calendar Styles */
+        .calendar {
+            width: 100%;
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+        
+        .calendar-day {
+            text-align: center;
+            padding: 0.5rem;
+            font-weight: bold;
+            color: var(--accent-gold);
+        }
+        
+        .calendar-date {
+            text-align: center;
+            padding: 0.8rem 0.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .calendar-date:hover {
+            background-color: rgba(212, 175, 55, 0.2);
+        }
+        
+        .calendar-date.selected {
+            background-color: var(--accent-gold);
+            color: var(--jungle-dark);
+        }
+        
+        .calendar-date.unavailable {
+            color: rgba(255,255,255,0.3);
+            cursor: not-allowed;
+        }
+        
+        .calendar-date.unavailable:hover {
+            background-color: transparent;
+        }
+        
+        .time-slots {
+            margin-top: 1.5rem;
+        }
+        
+        .time-slot {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            margin: 0.3rem;
+            background-color: var(--jungle-dark);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .time-slot:hover {
+            background-color: rgba(212, 175, 55, 0.3);
+        }
+        
+        .time-slot.selected {
+            background-color: var(--accent-gold);
+            color: var(--jungle-dark);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span class="logo-icon">🐆</span>
+                Leopard Bodywork
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#booking">Booking</a></li>
+                    <li><a href="#travel">Travel Schedule</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Deeply Connected, Consciousness-Altering Bodywork</h1>
+            <p>Experience transformative healing with Johnny, a semi-renowned bodyworker providing life-affirming sessions for a primarily LGBTQ+ clientele.</p>
+            <a href="#booking" class="btn">Book Your Session</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About Leopard Bodywork</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>I'm Johnny, the heart and hands behind Leopard Bodywork. My journey in healing arts began over a decade ago, and since then I've dedicated my life to providing deeply connected, often life-affirming and consciousness-altering bodywork.</p>
+                    <p>My practice primarily serves the gay community, creating a safe, welcoming space for exploration and healing. I believe in the power of touch to transform not just the body, but the spirit as well.</p>
+                    <p>Currently traveling throughout the US with plans to expand internationally, my mission is to become a world-renowned and preeminent healer, bringing transformative bodywork to those who seek it.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Johnny - Leopard Bodywork">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Offerings</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">💆‍♂️</div>
+                    <h3>Deep Tissue Therapy</h3>
+                    <p>Release chronic tension and restore balance with targeted deep tissue techniques.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🌿</div>
+                    <h3>Energy Work</h3>
+                    <p>Balance your energy centers and promote holistic healing through intuitive touch.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🌀</div>
+                    <h3>Consciousness Exploration</h3>
+                    <p>Combining bodywork with mindfulness practices for expanded awareness.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✨</div>
+                    <h3>Custom Sessions</h3>
+                    <p>Tailored experiences designed to meet your specific needs and intentions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="booking">
+        <div class="container">
+            <h2 class="section-title">Book Your Session</h2>
+            <div class="booking-container">
+                <div class="calendar-container">
+                    <h3>Select Date & Time</h3>
+                    <div class="calendar">
+                        <div class="calendar-header">
+                            <button id="prev-month">&lt;</button>
+                            <h4 id="current-month">June 2023</h4>
+                            <button id="next-month">&gt;</button>
+                        </div>
+                        <div class="calendar-grid">
+                            <div class="calendar-day">Sun</div>
+                            <div class="calendar-day">Mon</div>
+                            <div class="calendar-day">Tue</div>
+                            <div class="calendar-day">Wed</div>
+                            <div class="calendar-day">Thu</div>
+                            <div class="calendar-day">Fri</div>
+                            <div class="calendar-day">Sat</div>
+                            <!-- Calendar dates will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="time-slots">
+                        <h4>Available Times</h4>
+                        <div id="time-slots-container">
+                            <!-- Time slots will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                <div class="booking-form">
+                    <h3>Your Information</h3>
+                    <form id="booking-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service</label>
+                            <select id="service" name="service" required>
+                                <option value="">Select a service</option>
+                                <option value="deep-tissue">Deep Tissue Therapy</option>
+                                <option value="energy-work">Energy Work</option>
+                                <option value="consciousness">Consciousness Exploration</option>
+                                <option value="custom">Custom Session</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="duration">Duration</label>
+                            <select id="duration" name="duration" required>
+                                <option value="">Select duration</option>
+                                <option value="60">60 minutes</option>
+                                <option value="90">90 minutes</option>
+                                <option value="120">120 minutes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="notes">Special Requests or Notes</label>
+                            <textarea id="notes" name="notes" rows="4"></textarea>
+                        </div>
+                        <button type="submit" class="btn">Confirm Booking</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Travel Schedule Section -->
+    <section id="travel" class="travel">
+        <div class="container">
+            <h2 class="section-title">Travel Schedule</h2>
+            <div class="travel-schedule">
+                <div class="travel-item">
+                    <div class="location">New York, NY</div>
+                    <div class="dates">June 15 - June 30, 2023</div>
+                </div>
+                <div class="travel-item">
+                    <div class="location">Los Angeles, CA</div>
+                    <div class="dates">July 5 - July 20, 2023</div>
+                </div>
+                <div class="travel-item">
+                    <div class="location">Chicago, IL</div>
+                    <div class="dates">August 1 - August 15, 2023</div>
+                </div>
+                <div class="travel-item">
+                    <div class="location">Miami, FL</div>
+                    <div class="dates">September 5 - September 25, 2023</div>
+                </div>
+                <div class="travel-item">
+                    <div class="location">San Francisco, CA</div>
+                    <div class="dates">October 10 - October 30, 2023</div>
+                </div>
+            </div>
+            <p style="text-align: center;">Sign up for my newsletter to be notified when I'm coming to your city!</p>
+            <div style="text-align: center; margin-top: 1rem;">
+                <a href="#contact" class="btn">Join Mailing List</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Jungle Theme 1">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Jungle Theme 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Jungle Theme 3">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Massage Environment">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Healing Session">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Wellness">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <h2 class="section-title">Client Experiences</h2>
+            <div class="reviews-slider">
+                <div class="review-card">
+                    <div class="review-text">"Johnny's work is truly transformative. I've never experienced bodywork that connected so deeply with both physical and emotional healing."</div>
+                    <div class="review-author">- Michael, New York</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-text">"The consciousness-altering aspect of the session was incredible. I left feeling more connected to myself than I have in years."</div>
+                    <div class="review-author">- David, Los Angeles</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-text">"As a member of the LGBTQ+ community, I appreciate the safe, welcoming space Johnny creates. The healing is profound."</div>
+                    <div class="review-author">- Alex, Chicago</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="blog">
+        <div class="container">
+            <h2 class="section-title">From My Journal</h2>
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Mindfulness">
+                    </div>
+                    <div class="blog-content">
+                        <h3 class="blog-title">The Power of Presence in Bodywork</h3>
+                        <p>Exploring how being fully present transforms the healing experience for both practitioner and client.</p>
+                        <a href="#" class="btn" style="margin-top: 1rem; padding: 8px 16px;">Read More</a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Jungle Inspiration">
+                    </div>
+                    <div class="blog-content">
+                        <h3 class="blog-title">Finding Inspiration in Nature's Wisdom</h3>
+                        <p>How the jungle theme and ZABA album influence my approach to healing work.</p>
+                        <a href="#" class="btn" style="margin-top: 1rem; padding: 8px 16px;">Read More</a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Healing Journey">
+                    </div>
+                    <div class="blog-content">
+                        <h3 class="blog-title">My Journey to Becoming a Healer</h3>
+                        <p>Reflections on the path that led me to this work and the lessons learned along the way.</p>
+                        <a href="#" class="btn" style="margin-top: 1rem; padding: 8px 16px;">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Leopard Bodywork</h3>
+                    <p>Deeply connected, consciousness-altering bodywork for transformation and healing.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Twitter">𝕏</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="Facebook">f</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#booking">Booking</a></li>
+                        <li><a href="#travel">Travel Schedule</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li>Email: johnny@leopardbodywork.com</li>
+                        <li>Phone: (555) 123-4567</li>
+                        <li><a href="#booking">Book a Session</a></li>
+                        <li><a href="#contact">Join Mailing List</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Leopard Bodywork. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Confirmation Modal -->
+    <div id="booking-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <h2>Booking Confirmed!</h2>
+            <p>Thank you for booking with Leopard Bodywork. You will receive a confirmation email shortly with details about your session.</p>
+            <p>We look forward to serving you!</p>
+            <button class="btn" id="close-modal-btn">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('show');
+        });
+
+        // Calendar Functionality
+        const currentMonthElement = document.getElementById('current-month');
+        const calendarGrid = document.querySelector('.calendar-grid');
+        const prevMonthBtn = document.getElementById('prev-month');
+        const nextMonthBtn = document.getElementById('next-month');
+        const timeSlotsContainer = document.getElementById('time-slots-container');
+        
+        let currentDate = new Date();
+        let selectedDate = null;
+        let selectedTime = null;
+        
+        // Generate calendar
+        function generateCalendar(date) {
+            const year = date.getFullYear();
+            const month = date.getMonth();
+            
+            // Set current month text
+            const monthNames = ["January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"
+            ];
+            currentMonthElement.textContent = `${monthNames[month]} ${year}`;
+            
+            // Clear previous calendar
+            while (calendarGrid.children.length > 7) {
+                calendarGrid.removeChild(calendarGrid.lastChild);
+            }
+            
+            // Get first day of month and number of days
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            
+            // Add empty cells for days before the first day of the month
+            for (let i = 0; i < firstDay; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'calendar-date';
+                calendarGrid.appendChild(emptyCell);
+            }
+            
+            // Add cells for each day of the month
+            for (let i = 1; i <= daysInMonth; i++) {
+                const dateCell = document.createElement('div');
+                dateCell.className = 'calendar-date';
+                dateCell.textContent = i;
+                
+                // Mark some dates as unavailable (for demo purposes)
+                if (Math.random() > 0.7) {
+                    dateCell.classList.add('unavailable');
+                } else {
+                    dateCell.addEventListener('click', function() {
+                        // Remove selected class from all dates
+                        document.querySelectorAll('.calendar-date').forEach(cell => {
+                            cell.classList.remove('selected');
+                        });
+                        
+                        // Add selected class to clicked date
+                        this.classList.add('selected');
+                        
+                        // Store selected date
+                        selectedDate = new Date(year, month, i);
+                        
+                        // Generate time slots for selected date
+                        generateTimeSlots();
+                    });
+                }
+                
+                calendarGrid.appendChild(dateCell);
+            }
+        }
+        
+        // Generate time slots
+        function generateTimeSlots() {
+            // Clear previous time slots
+            timeSlotsContainer.innerHTML = '';
+            
+            // Generate time slots from 9 AM to 6 PM
+            for (let hour = 9; hour <= 18; hour++) {
+                // Only show some time slots (for demo purposes)
+                if (Math.random() > 0.3) {
+                    const timeSlot = document.createElement('div');
+                    timeSlot.className = 'time-slot';
+                    
+                    // Format time
+                    const timeString = hour <= 12 ? 
+                        `${hour}:00 AM` : 
+                        `${hour - 12}:00 PM`;
+                    
+                    timeSlot.textContent = timeString;
+                    
+                    timeSlot.addEventListener('click', function() {
+                        // Remove selected class from all time slots
+                        document.querySelectorAll('.time-slot').forEach(slot => {
+                            slot.classList.remove('selected');
+                        });
+                        
+                        // Add selected class to clicked time slot
+                        this.classList.add('selected');
+                        
+                        // Store selected time
+                        selectedTime = timeString;
+                    });
+                    
+                    timeSlotsContainer.appendChild(timeSlot);
+                }
+            }
+        }
+        
+        // Initialize calendar
+        generateCalendar(currentDate);
+        
+        // Previous month button
+        prevMonthBtn.addEventListener('click', function() {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            generateCalendar(currentDate);
+        });
+        
+        // Next month button
+        nextMonthBtn.addEventListener('click', function() {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            generateCalendar(currentDate);
+        });
+        
+        // Booking form submission
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate selection
+            if (!selectedDate || !selectedTime) {
+                alert('Please select both a date and time for your booking.');
+                return;
+            }
+            
+            // Format date for display
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = selectedDate.toLocaleDateString('en-US', options);
+            
+            // Show confirmation modal
+            document.getElementById('booking-modal').style.display = 'flex';
+        });
+        
+        // Close modal
+        document.querySelector('.close-modal').addEventListener('click', function() {
+            document.getElementById('booking-modal').style.display = 'none';
+        });
+        
+        document.getElementById('close-modal-btn').addEventListener('click', function() {
+            document.getElementById('booking-modal').style.display = 'none';
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('booking-modal')) {
+                document.getElementById('booking-modal').style.display = 'none';
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
